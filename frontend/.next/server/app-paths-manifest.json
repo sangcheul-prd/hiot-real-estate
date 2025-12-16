@@ -1,0 +1,16 @@
+{
+  "/_not-found": "app/_not-found.js",
+  "/display/[tenantId]/page": "app/display/[tenantId]/page.js",
+  "/page": "app/page.js",
+  "/find-email/page": "app/find-email/page.js",
+  "/register/page": "app/register/page.js",
+  "/reset-password/page": "app/reset-password/page.js",
+  "/login/page": "app/login/page.js",
+  "/admin/admins/page": "app/admin/admins/page.js",
+  "/admin/listings/[id]/edit/page": "app/admin/listings/[id]/edit/page.js",
+  "/admin/listings/new/page": "app/admin/listings/new/page.js",
+  "/admin/listings/page": "app/admin/listings/page.js",
+  "/admin/display/page": "app/admin/display/page.js",
+  "/admin/profile/page": "app/admin/profile/page.js",
+  "/admin/page": "app/admin/page.js"
+}

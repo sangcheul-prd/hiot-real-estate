@@ -1,0 +1,38 @@
+FROM node:18-alpine AS builder
+
+WORKDIR /app
+
+# 네이티브 모듈 빌드를 위한 도구 설치
+RUN apk add --no-cache python3 make g++
+
+# 의존성 파일 복사 및 설치 (빌드에 필요한 모든 의존성)
+COPY package*.json ./
+RUN npm ci && npm cache clean --force
+
+# 소스 코드 복사
+COPY . .
+
+# TypeScript 빌드
+RUN npm run build
+
+# 프로덕션 의존성만 재설치 (네이티브 모듈 포함)
+RUN npm ci --only=production && npm cache clean --force
+
+# Production 스테이지
+FROM node:18-alpine
+
+WORKDIR /app
+
+# 빌드된 파일과 의존성 복사
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package*.json ./
+
+# 업로드 디렉토리 생성
+RUN mkdir -p /app/uploads/images /app/uploads/videos /app/uploads/thumbnails /app/uploads/qrcodes
+
+# 포트 노출
+EXPOSE 36800
+
+# 애플리케이션 실행
+CMD ["node", "dist/main.js"]

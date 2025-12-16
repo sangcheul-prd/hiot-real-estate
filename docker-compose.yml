@@ -1,0 +1,45 @@
+services:
+  # NestJS 백엔드 API
+  backend:
+    image: hiot-real-estate-backend:latest
+    build:
+      context: ./backend
+      dockerfile: ../docker/Dockerfile.backend
+    container_name: hiot-realty-backend-prod
+    env_file:
+      - ./backend/.env
+    environment:
+      # 프로덕션 환경 변수 오버라이드
+      NODE_ENV: production
+      PORT: 36800
+    ports:
+      - "0.0.0.0:36800:36800"
+    volumes:
+      - ./backend/uploads:/app/uploads
+    networks:
+      - hiot-network
+    restart: unless-stopped
+
+  # Next.js 프론트엔드
+  frontend:
+    image: hiot-real-estate-frontend:latest
+    build:
+      context: ./frontend
+      dockerfile: ../docker/Dockerfile.frontend
+    container_name: hiot-realty-frontend-prod
+    env_file:
+      - ./frontend/.env.local
+    environment:
+      NODE_ENV: production
+      PORT: 36801
+    ports:
+      - "0.0.0.0:36801:36801"
+    depends_on:
+      - backend
+    networks:
+      - hiot-network
+    restart: unless-stopped
+
+networks:
+  hiot-network:
+    driver: bridge
