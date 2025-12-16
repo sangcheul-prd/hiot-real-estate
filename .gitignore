@@ -1,63 +1,193 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
-/backend/node_modules
-/frontend/node_modules
-/node_modules
+# ============================================
+# Dependencies
+# ============================================
+node_modules/
 /.pnp
 .pnp.js
+.pnp.*
+yarn.lock
+package-lock.json
 
-# testing
-/coverage
+# ============================================
+# Build outputs
+# ============================================
+# NestJS Backend
+backend/dist/
+backend/build/
+backend/*.tsbuildinfo
 
-# next.js
-/.next/
-/out/
+# Next.js Frontend
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/dist/
+frontend/.next-env.d.ts
+frontend/next-env.d.ts
 
-# production
+# General
 /build
 /dist
+*.tsbuildinfo
 
-# misc
-.DS_Store
-*.pem
+# ============================================
+# Testing
+# ============================================
+coverage/
+.nyc_output/
+*.lcov
+.jest/
 
-# debug
+# ============================================
+# Environment variables
+# ============================================
+.env
+.env.*
+.env.local
+.env.development
+.env.production
+.env.test
+.env.staging
+!.env.example
+!.env.template
+
+# ============================================
+# Uploads & User-generated content
+# ============================================
+backend/uploads/
+frontend/public/uploads/
+uploads/
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.jfif
+*.mp4
+*.mov
+*.avi
+*.pdf
+*.zip
+*.rar
+*.7z
+
+# ============================================
+# Database
+# ============================================
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql
+*.backup
+*.tar.gz
+pgdata/
+mysql_data/
+mongo_data/
+
+# ============================================
+# Logs
+# ============================================
+logs/
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-debug.log*
 
-# local env files
-.env*.local
-.env.development
-.env.production
-.env
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-# IDE
+# ============================================
+# IDE & Editor
+# ============================================
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
 
-# OS
+# ============================================
+# OS Files
+# ============================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
 Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
 
-# Logs
-logs
-*.log
+# Linux
+*~
+.directory
+.Trash-*
 
-# Uploads (개발 환경에서만)
-# backend/uploads/
+# ============================================
+# Docker
+# ============================================
+docker-compose.override.yml
+.dockerignore
 
-# Backup files
-*.dump
-*.tar.gz
-*.backup
+# ============================================
+# Vercel
+# ============================================
+.vercel
+
+# ============================================
+# Temporary files
+# ============================================
+*.tmp
+*.temp
+*.cache
+.cache/
+.temp/
+tmp/
+temp/
+
+# ============================================
+# Security & Secrets
+# ============================================
+*.pem
+*.key
+*.cert
+*.crt
+*.p12
+*.pfx
+secrets/
+.secrets/
+
+# ============================================
+# Misc
+# ============================================
+*.pid
+*.seed
+*.pid.lock
+.npm
+.eslintcache
+.stylelintcache
+*.tgz
+.yarn-integrity
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
